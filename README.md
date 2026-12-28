@@ -49,6 +49,8 @@ Undo can't fix a save, so back it up first.
 | `write_value` | Change a number or text |
 | `check_patch`, `apply_patch` | Check or apply a [patch file](https://github.com/jwhutchison/MemoryFatigue/blob/main/docs/patch-files.md) |
 | `list_changes`, `undo_change` | Undo |
+| `list_cheat_table`, `read_cheat_script` | Look at a Cheat Engine table. Nothing in it is run |
+| `check_cheat_table` | Check which scripts of a table fit the running game |
 | `find_pattern`, `list_modules` | Look at the code and the files of a program |
 | `fatigue_version` | Show or update the copy of `fatigue` |
 
@@ -63,6 +65,7 @@ together. Claude Code needs version 2.1.331 or later for them. The tools also wo
 | `find-after-restart` | Turn an address into a chain of pointers that keeps working |
 | `change-value` | Change a value, and what to do if it doesn't stay |
 | `patch-code` | Write and use patch files, for things like unlimited ammo |
+| `cheat-tables` | Use a Cheat Engine table (`.CT`) without Cheat Engine |
 
 ## The copy of fatigue
 
