@@ -30,5 +30,13 @@ offsets of its neighbors are still useful: find one of them with the find-value 
 
 ## Scripts
 
-Scripts can't be converted automatically yet. A script that only replaces bytes with `db` can be written as a patch file,
-see the patch-code skill. One with new instructions needs an assembler. Never assemble by hand.
+1. Check that the script fits, and explain what it really does. Say so if the name promises something else.
+2. `convert_cheat_script` makes a patch file. `code` shows each instruction next to its bytes, so compare it to the script.
+3. Show the user the result, then `check_patch` and `apply_patch` as in the patch-code skill. The user should back up the
+   save, and test one cheat at a time.
+
+If a script is refused, tell the user the reason. Don't assemble the code yourself, and don't leave out parts to make it
+work. Two scripts that change the same place can't be used together. Undo the first one before using the second.
+
+To change a number in a script, such as how much damage it adds, change it in the patch file. Find its bytes with `code`.
+Numbers are stored with the lowest byte first. Numbers in scripts are hex, unless they start with `#`.

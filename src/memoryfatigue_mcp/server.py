@@ -15,7 +15,7 @@ from mcp.server.mcpserver.resolve import AcceptedElicitation, Elicit, Elicitatio
 from mcp_types import ToolAnnotations
 from pydantic import Field
 
-from memoryfatigue_mcp import changes, cheat_table, fatigue, paths, processes
+from memoryfatigue_mcp import changes, cheat_table, convert, fatigue, paths, processes
 from memoryfatigue_mcp.check_table import Checker
 
 INSTRUCTIONS = """\
@@ -393,6 +393,26 @@ async def read_cheat_script(
         raise ToolError(f"Entry {id} is not a script")
     text = entry.script.text
     return table_entry(table, entry) | {"script": text[:MAX_SCRIPT], "is_complete": len(text) <= MAX_SCRIPT}
+
+
+@mcp.tool(annotations=READ_ONLY)
+async def convert_cheat_script(
+    path: TablePath, id: Annotated[str, Field(description="From list_cheat_table")]
+) -> dict[str, Any]:
+    """Turn a script of a Cheat Engine table into a patch file. Changes nothing.
+
+    Scripts that share data, use Lua, or have anything that isn't known for sure are refused, with the reason.
+    """
+
+    def run() -> convert.Conversion:
+        table = load_table(path)
+        try:
+            return convert.convert(table, table.find(id), Path(path).name)
+        except (convert.ConvertError, cheat_table.TableError) as error:
+            raise ToolError(f"Can't convert this script: {error}") from error
+
+    result = await anyio.to_thread.run_sync(run)
+    return {"patch": result.patch, "code": result.listing, "notes": result.notes}
 
 
 @mcp.tool(annotations=READ_ONLY)

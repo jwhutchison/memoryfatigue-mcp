@@ -51,6 +51,7 @@ Undo can't fix a save, so back it up first.
 | `list_changes`, `undo_change` | Undo |
 | `list_cheat_table`, `read_cheat_script` | Look at a Cheat Engine table. Nothing in it is run |
 | `check_cheat_table` | Check which scripts of a table fit the running game |
+| `convert_cheat_script` | Turn a script of a table into a patch file |
 | `find_pattern`, `list_modules` | Look at the code and the files of a program |
 | `fatigue_version` | Show or update the copy of `fatigue` |
 
@@ -79,6 +80,18 @@ never used or changed, unless you set `FATIGUE_PATH` to use it.
 | `~/.local/share/memoryfatigue-mcp/pointers` | Saved chains of pointers |
 | `~/.local/share/memoryfatigue-mcp/state` | Undo files. They are removed after the program exits |
 | `~/.cache/memoryfatigue-mcp/scans` | Scans. They can be gigabytes, and are removed when the server stops |
+
+## Cheat Engine tables
+
+Most scripts that replace a few instructions with others can be converted to patch files. The result is the same for
+`fatigue --apply`, so it also works without this server. These are refused, with the reason:
+
+- Scripts that share data with other scripts, or use Lua
+- Scripts that don't say what the original bytes are
+- Instructions and commands that aren't known for sure
+
+The code is assembled with [Keystone](https://www.keystone-engine.org), which is installed as a separate package. It is
+licensed under the GPLv2, with an exception for open source software like this.
 
 ## Development
 
