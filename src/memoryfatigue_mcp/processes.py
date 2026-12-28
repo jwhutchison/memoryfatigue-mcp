@@ -11,6 +11,10 @@ WINE_PROGRAMS = {
 }  # fmt: skip
 
 
+# Parts of file names. This only finds the common ones
+ANTI_CHEAT = ("easyanticheat", "battleye", "beclient", "beservice", "nprotect", "gameguard", "xigncode", "equ8")
+
+
 class Process(TypedDict):
     pid: int
     name: str
@@ -48,3 +52,16 @@ def find(query: str = "", proc: Path = Path("/proc")) -> list[Process]:
         memory = pages * os.sysconf("SC_PAGE_SIZE") >> 20
         found.append(Process(pid=int(folder.name), name=name, program=program, is_windows=is_windows, memory_mb=memory))
     return sorted(found, key=lambda process: -process["memory_mb"])
+
+
+def anti_cheat(pid: int, proc: Path = Path("/proc")) -> str | None:
+    """The file of anti-cheat software that is loaded in a process, if there is any that we know."""
+    try:
+        maps = (proc / str(pid) / "maps").read_text(errors="replace")
+    except OSError:
+        return None  # then fatigue can't use it either, and says why
+    for line in maps.splitlines():
+        fields = line.split(maxsplit=5)
+        if len(fields) == 6 and any(name in fields[5].lower() for name in ANTI_CHEAT):
+            return fields[5].rsplit("/", 1)[-1]
+    return None

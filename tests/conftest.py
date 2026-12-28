@@ -49,6 +49,11 @@ class Game:
         self.process.stdin.flush()
         assert self.process.stdout.readline() == "ok\n"
 
+    def shoot(self):
+        self.process.stdin.write("s\n")
+        self.process.stdin.flush()
+        return int(self.process.stdout.readline())
+
     def stop(self):
         self.process.kill()
         self.process.communicate()
@@ -79,4 +84,4 @@ def start_game(game_path):
 @pytest.fixture
 def connect(fatigue_path, monkeypatch):
     monkeypatch.setenv("FATIGUE_PATH", fatigue_path)
-    return lambda: Client(mcp, extensions=[SkillsClientExtension()])
+    return lambda **options: Client(mcp, extensions=[SkillsClientExtension()], **options)

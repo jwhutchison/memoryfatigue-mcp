@@ -1,12 +1,10 @@
 # MemoryFatigue MCP
 
 An MCP server that lets Claude, or another AI agent, use [MemoryFatigue](https://github.com/jwhutchison/MemoryFatigue)
-to find and read values in the memory of running programs on Linux. It is mostly for Windows games in Wine or Proton.
-
-**It can only read for now.** It can't change anything in a program.
+to find and change values in the memory of running programs on Linux. It is mostly for Windows games in Wine or Proton.
 
 > [!CAUTION]
-> Even reading the memory of a game can be detected, and can get your accounts banned. Don't use this with online games or
+> Changing a game, or even reading its memory, can be detected and can get your accounts banned. Don't use this with online games or
 > anything that has anti-cheat software. The
 > [disclaimer of MemoryFatigue](https://github.com/jwhutchison/MemoryFatigue#disclaimer) applies here too.
 >
@@ -28,6 +26,18 @@ claude mcp add --scope user memoryfatigue -- uv run --directory ~/Projects/memor
 
 Then ask something like "I have 2307 gold in the game that is running, find it".
 
+## Changes need your approval
+
+Before anything is written, the server asks you, and shows the program, the address, and what changes. The AI can't answer
+for you, because the question goes from the server to the app and not through the AI. Without an app that can ask, nothing
+is written. In Claude Code, an `Elicitation` hook of yours could answer automatically, so don't add one for this.
+
+- Nothing is written if something else is there than what you were shown
+- Every change can be undone while the program runs, unless the program changed the same place since then
+- Programs with common anti-cheat software are refused. That list isn't complete, so don't rely on it
+
+Undo can't fix a save, so back it up first.
+
 ## Tools
 
 | Tool | |
@@ -36,6 +46,9 @@ Then ask something like "I have 2307 gold in the game that is running, find it".
 | `scan`, `narrow_scan`, `undo_narrow_scan`, `delete_scan` | Find a value by changing it in the game |
 | `read_value`, `read_bytes` | Read an address, or follow pointers to it |
 | `find_pointers`, `check_pointers` | Find a value again after a restart |
+| `write_value` | Change a number or text |
+| `check_patch`, `apply_patch` | Check or apply a [patch file](https://github.com/jwhutchison/MemoryFatigue/blob/main/docs/patch-files.md) |
+| `list_changes`, `undo_change` | Undo |
 | `find_pattern`, `list_modules` | Look at the code and the files of a program |
 | `fatigue_version` | Show or update the copy of `fatigue` |
 
@@ -48,6 +61,8 @@ together. Claude Code needs version 2.1.331 or later for them. The tools also wo
 |---|---|
 | `find-value` | Find a number or a health bar in a running game |
 | `find-after-restart` | Turn an address into a chain of pointers that keeps working |
+| `change-value` | Change a value, and what to do if it doesn't stay |
+| `patch-code` | Write and use patch files, for things like unlimited ammo |
 
 ## The copy of fatigue
 
@@ -59,6 +74,7 @@ never used or changed, unless you set `FATIGUE_PATH` to use it.
 |---|---|
 | `~/.local/share/memoryfatigue-mcp/bin` | The copies of `fatigue` |
 | `~/.local/share/memoryfatigue-mcp/pointers` | Saved chains of pointers |
+| `~/.local/share/memoryfatigue-mcp/state` | Undo files. They are removed after the program exits |
 | `~/.cache/memoryfatigue-mcp/scans` | Scans. They can be gigabytes, and are removed when the server stops |
 
 ## Development

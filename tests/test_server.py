@@ -174,7 +174,7 @@ async def test_errors(connect, start_game):
             assert "not a valid name" in await fails(client, "scan", pid=game.pid, query="int32:1", name=name)
 
 
-async def test_can_not_write(connect, start_game):
+async def test_no_other_options(connect, start_game):
     """Text from the model can't become another option of fatigue"""
     game = start_game()
     async with connect() as client:
@@ -183,8 +183,6 @@ async def test_can_not_write(connect, start_game):
             assert "not a valid value" in await fails(
                 client, "read_bytes", pid=game.pid, location=f"{option}+0x10", size=4
             )
-        tools = (await client.list_tools()).tools
-        assert not [tool.name for tool in tools if re.search("write|patch|hook|apply", tool.name)]
 
 
 async def test_skills_name_real_tools(connect):
@@ -192,7 +190,8 @@ async def test_skills_name_real_tools(connect):
         skills: SkillsClient = client.extension(SkillsClientExtension)
         found = (await skills.list_skills()).skills
         assert {skill.uri for skill in found} == {
-            "skill://find-value/SKILL.md", "skill://find-after-restart/SKILL.md"
+            "skill://find-value/SKILL.md", "skill://find-after-restart/SKILL.md",
+            "skill://change-value/SKILL.md", "skill://patch-code/SKILL.md",
         }  # fmt: skip
         tools = {tool.name for tool in (await client.list_tools()).tools}
         for skill in found:
