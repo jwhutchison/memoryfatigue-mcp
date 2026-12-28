@@ -61,7 +61,9 @@ async def test_write_and_undo(connect, start_game, user, folders):
     async with connect(elicitation_callback=user) as client:
         result = await call(client, "write_value", **write(game))
         assert await gold(client, game) == 5
-        assert user.questions == [f"Change game.exe (process {game.pid})?\n\nint32 at {game.address}: 230799 -> 5"]
+        assert user.questions == [
+            f"Change game.exe (process {game.pid})?\n\nint32 at {game.address}: 230799 -> 5\n\n{changes.BACKUP}"
+        ]
         listed = await call(client, "list_changes")
         assert listed["changes"] == [
             {"change": result["change"], "pid": game.pid, "can_undo": True, "addresses": [game.address]}
@@ -152,7 +154,7 @@ async def test_types(connect, start_game, user):
         name = {"pid": game.pid, "location": hex(base + 16), "type": "utf8", "current": "Owl"}
         assert "longer" in await fails(client, "write_value", **name, new="Owls")
         await call(client, "write_value", **name, new="a\nb")
-        assert user.questions[-1].endswith("'Owl' -> 'a?b'")  # can't add lines to the question
+        assert "'Owl' -> 'a?b'\n" in user.questions[-1]  # can't add lines to the question
 
 
 async def test_patch(connect, start_game, user):
@@ -165,7 +167,7 @@ async def test_patch(connect, start_game, user):
         change = (await call(client, "apply_patch", pid=game.pid, patch=AMMO))["change"]
         assert game.shoot() == 1000
         assert "Unlimited ammo" in user.questions[0] and "83 E8 11 -> 83 E8 00" in user.questions[0]
-        assert "banned" not in user.questions[0]
+        assert "banned" not in user.questions[0] and changes.BACKUP in user.questions[0]
         assert "Expected different bytes" in await fails(client, "apply_patch", pid=game.pid, patch=AMMO)
         await call(client, "undo_change", change=change)
         assert game.shoot() == 1000 - 0x11

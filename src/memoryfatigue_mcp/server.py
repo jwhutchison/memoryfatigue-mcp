@@ -342,6 +342,8 @@ async def ask_write(
         f"Change {changes.describe(output['process'])}?",
         "",
         f"{type} at {output['address']}: {before} -> {after}",
+        "",
+        changes.BACKUP,
     ]
     return Elicit("\n".join(lines), changes.Approval)
 

@@ -24,6 +24,7 @@ INTEGERS = {
 TEXT = {"utf8": "utf-8", "utf16": "utf-16-le"}
 MAX_PATCH = 256 * 1024
 MAX_SHOWN = 48  # bytes
+BACKUP = "Back up your save first. Undo can't fix a save."
 
 
 class Approval(BaseModel):
@@ -119,8 +120,9 @@ def patch_question(output: dict[str, Any], patch: str) -> str:
         lines += [
             "",
             "This runs new code inside of the program. Anti-cheat software looks for exactly that, and it can get you "
-            "banned. Only do this offline, and back up your save.",
+            "banned. Only do this offline.",
         ]
+    lines += ["", BACKUP]
     return "\n".join(lines)
 
 
