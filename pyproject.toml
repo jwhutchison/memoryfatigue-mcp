@@ -1,0 +1,28 @@
+[project]
+name = "memoryfatigue-mcp"
+version = "0.1.0"
+description = "MCP server for MemoryFatigue: find and read values in the memory of running games on Linux"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["mcp[skills]>=2.4,<3"]
+
+[project.scripts]
+memoryfatigue-mcp = "memoryfatigue_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.14"]
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
