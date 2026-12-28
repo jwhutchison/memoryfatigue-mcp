@@ -51,5 +51,8 @@ If the user can see numbers that belong together, such as strength 12, vitality 
 ## When it is found
 
 Read it with `read_value`, and say what it is now. The user should compare that to the game, so don't call it found before.
+Games often keep a total next to the current number, such as all the gold that was ever earned. So if you name other values
+that are close, say that they are guesses, and ask the user to compare them to the game.
+
 An absolute address only works until the game restarts. A location like `game.exe+0x3C5A8` usually works until an update.
 For anything else, offer to find it again after a restart with the find-after-restart skill.

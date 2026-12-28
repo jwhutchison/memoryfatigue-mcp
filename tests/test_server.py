@@ -1,9 +1,12 @@
+import json
 import re
 
+import anyio
 import pytest
 from mcp.extensions.skills.client import SkillsClient, SkillsClientExtension
+from mcp.server.mcpserver.exceptions import ToolError
 
-from memoryfatigue_mcp import paths
+from memoryfatigue_mcp import fatigue, paths
 
 pytestmark = pytest.mark.anyio
 
@@ -114,6 +117,50 @@ async def test_read(connect, start_game):
         assert nothing == {"count": 0, "addresses": []}
         modules = await call(client, "list_modules", pid=game.pid, query="game.exe")
         assert modules["count"] == 1
+
+
+async def test_parallel_calls_wait_for_each_other(connect, start_game):
+    """Only one process can attach to a program at a time, and models like to read several things at once"""
+    game = start_game()
+    results = []
+    async with connect() as client:
+
+        async def read():
+            results.append(await call(client, "read_value", pid=game.pid, location=game.address, type="int32"))
+
+        async with anyio.create_task_group() as group:
+            for _ in range(12):
+                group.start_soon(read)
+    assert [one["values"] for one in results] == [[230799]] * 12
+
+
+async def test_waits_for_another_server(monkeypatch, tmp_path):
+    """Another session can be reading the same game"""
+    busy = {
+        "code": "attach_failed",
+        "message": "Failed to attach to process 1: process 2 (fatigue-2.1.0) is already attached to it",
+    }
+    count = tmp_path / "count"
+    script = tmp_path / "fatigue"
+    script.write_text(
+        f"""#!/bin/sh
+echo x >> '{count}'
+if [ $(wc -l < '{count}') -lt 3 ]; then echo '{json.dumps({"ok": False, "error": busy})}'; else echo '{{"ok":true}}'; fi
+"""
+    )
+    script.chmod(0o700)
+    monkeypatch.setenv("FATIGUE_PATH", str(script))
+    assert await fatigue.run() == {"ok": True}
+    assert count.read_text().count("x") == 3
+
+    monkeypatch.setattr(fatigue, "BUSY_TIMEOUT", 0.3)
+    script.write_text(f"#!/bin/sh\necho '{json.dumps({'ok': False, 'error': busy})}'\n")
+    with pytest.raises(ToolError, match="Another session"):
+        await fatigue.run()
+    # A debugger can stay forever, so there is no point in waiting
+    script.write_text(script.read_text().replace("fatigue-2.1.0", "gdb"))
+    with pytest.raises(ToolError, match="debugger"):
+        await fatigue.run()
 
 
 async def test_errors(connect, start_game):

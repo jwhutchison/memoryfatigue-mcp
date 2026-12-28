@@ -6,7 +6,7 @@ from typing import TypedDict
 
 # Parts of Wine that run next to every game
 WINE_PROGRAMS = {
-    "conhost.exe", "explorer.exe", "plugplay.exe", "rpcss.exe", "services.exe", "start.exe", "steam.exe",
+    "conhost.exe", "explorer.exe", "lsass.exe", "plugplay.exe", "rpcss.exe", "services.exe", "start.exe", "steam.exe",
     "svchost.exe", "tabtip.exe", "winedevice.exe", "wineboot.exe", "xalia.exe",
 }  # fmt: skip
 
