@@ -3,12 +3,48 @@
 An MCP server that lets Claude, or another AI agent, use [MemoryFatigue](https://github.com/jwhutchison/MemoryFatigue)
 to find and change values in the memory of running programs on Linux. It is mostly for Windows games in Wine or Proton.
 
+## Disclaimer
+
 > [!CAUTION]
-> Changing a game, or even reading its memory, can be detected and can get your accounts banned. Don't use this with online games or
-> anything that has anti-cheat software. The
-> [disclaimer of MemoryFatigue](https://github.com/jwhutchison/MemoryFatigue#disclaimer) applies here too.
->
-> What this reads is sent to the AI model that you use. Only use it on programs where that is fine.
+> This lets an AI read and change the memory of running programs, and run extra code inside of them. That can crash them,
+> corrupt saves and other data, and **get your accounts banned**. AI makes mistakes, so check what it wants to change
+> before you approve it. Back up anything you care about, and use this at your own risk.
+
+**Bans.** Don't use this with online games, or with anything that has anti-cheat software or a service that watches for
+changes, unless you have permission.
+
+- **Reading isn't safe either.** Finding or reading a value attaches to the program, which can be detected. The AI can do
+  that without a question from this server
+- Patches change the program, and hooks are the easiest to notice. Many converted Cheat Engine scripts are hooks. They
+  create executable memory in the program and replace some of its code with a jump, and that is what anti-cheat software
+  looks for
+- This server refuses to change programs with some common anti-cheat software. **If it doesn't refuse, that doesn't mean
+  that it is safe.** It doesn't know all of them, and can't see what a game checks on its servers
+- Undo doesn't hide anything. The change may have been noticed already, and the memory of a hook stays until the program
+  exits
+- Playing offline helps, but isn't a guarantee. Changed saves, scores or achievements can be noticed when you go online
+  again
+- This software doesn't try to hide from any of this
+
+**Your data.** What this reads is sent to the AI model that you use, and to the company that runs it. The memory of a
+program can contain passwords, messages and other private data. Never use this on a browser, a password manager, or
+anything else where that would be a problem.
+
+**Your responsibility.** You decide what to use this on and what to approve, and have to make sure that you are allowed
+to. What the AI does with it on your behalf is your responsibility too. That includes the law where you live, and the
+terms of any game, program or service.
+
+**No warranty, no liability.** This software is provided "as is", without warranty of any kind. To the fullest extent the
+law allows, its authors, maintainers and contributors are not liable for any claim, damage or loss that comes from using
+it or being unable to use it. That includes lost data or saves, damaged software or hardware, and suspended or banned
+accounts, along with anything bought or earned on them. This also applies to what an AI does with it, and to patch files
+and cheat tables, including ones from other people.
+
+**Indemnity.** By using this software, you release its authors, maintainers and contributors from those claims. You also
+agree to indemnify them and hold them harmless against claims by others that come from how you use it.
+
+See [LICENSE](LICENSE) for the license, which also applies. `fatigue` has the same
+[disclaimer](https://github.com/jwhutchison/MemoryFatigue#disclaimer).
 
 ## Install
 
