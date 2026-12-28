@@ -57,14 +57,3 @@ pattern = 89 F8 05 44 33 22 11
 expect = 89 F8 05 44 33 22 11
 hook = 6B C7 64
 ```
-
-## Cheat Engine
-
-- `aobscanmodule(name, game.exe, 8B 81 *)`: `pattern`, with `??` for `*`
-- `"game.exe"+3C5A8`: `section = loaded` and `address = 0x3C5A8`. Cheat Engine numbers are hex without `0x`
-- Offsets of pointers are listed from the bottom to the top. Turn them around for `follow`
-- `alloc` with a `jmp`: a hook. Leave out the jumps, they are added
-- `db` in the enable part is `patch`, and in the disable part `expect`
-
-Scripts that use `globalalloc`, `registersymbol` for data, or Lua often need more than one patch file can do. Say so instead
-of guessing.

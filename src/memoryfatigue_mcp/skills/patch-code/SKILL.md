@@ -18,7 +18,8 @@ before you write one.
 ## Steps
 
 1. Get the bytes from a source that you can name, such as the user or a page they gave you, and put it in `source`. Never
-   make up a pattern or an address. If you only have code to change, assemble it with a real assembler, not by hand.
+   make up a pattern or an address. For a Cheat Engine script, use the
+   cheat-tables skill. For other code, use a real assembler, and never do it by hand.
 2. Write the patch file. Always use `expect`.
 3. `check_patch`. It changes nothing. If a pattern is found more than once, make it longer.
 4. Explain to the user what the patch does, in one or two sentences.

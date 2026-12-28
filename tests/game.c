@@ -13,6 +13,8 @@ volatile unsigned char code[8] = {0xDE, 0xAD, 0xBE, 0xEF, 0x13, 0x37, 0xCA, 0xFE
 int shoot(int ammo);
 __asm__(".text\n.globl shoot\n.type shoot, @function\nshoot:\n.byte 0x89, 0xF8, 0x83, 0xE8, 0x11, 0x90, 0x90, 0xC3\n.size shoot, 8\n");
 
+int fixed = 4242;
+
 int main(void)
 {
     alarm(120); // never outlive a crashed test
@@ -20,6 +22,7 @@ int main(void)
     world = calloc(1, sizeof *world);
     world->player = calloc(1, sizeof *world->player);
     *world->player = (struct Player){.gold = 230799, .health = 87.5f, .big = 0x7E57ED0123456789, .name = "Wolf"};
+    fixed++;
     printf("%p\n", (void *)&world->player->gold);
     fflush(stdout);
     char line[64];

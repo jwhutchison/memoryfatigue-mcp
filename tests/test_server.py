@@ -191,7 +191,7 @@ async def test_skills_name_real_tools(connect):
         found = (await skills.list_skills()).skills
         assert {skill.uri for skill in found} == {
             "skill://find-value/SKILL.md", "skill://find-after-restart/SKILL.md",
-            "skill://change-value/SKILL.md", "skill://patch-code/SKILL.md",
+            "skill://change-value/SKILL.md", "skill://patch-code/SKILL.md", "skill://cheat-tables/SKILL.md",
         }  # fmt: skip
         tools = {tool.name for tool in (await client.list_tools()).tools}
         for skill in found:
