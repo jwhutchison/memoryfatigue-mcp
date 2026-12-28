@@ -55,4 +55,4 @@ Games often keep a total next to the current number, such as all the gold that w
 that are close, say that they are guesses, and ask the user to compare them to the game.
 
 An absolute address only works until the game restarts. A location like `game.exe+0x3C5A8` usually works until an update.
-For anything else, offer to find it again after a restart with the find-after-restart skill.
+For anything else, offer to find it again after a restart with the find-after-restart skill. To change it, use the change-value skill.

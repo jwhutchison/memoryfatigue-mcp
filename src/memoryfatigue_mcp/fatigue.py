@@ -1,6 +1,7 @@
 """Runs fatigue, and turns its JSON into results or errors."""
 
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -10,7 +11,7 @@ import anyio
 import anyio.to_thread
 from mcp.server.mcpserver.exceptions import ToolError
 
-from memoryfatigue_mcp import release
+from memoryfatigue_mcp import paths, release
 
 HINTS = {
     "attach_failed": "The kernel may only allow this for the owner of the process, or for its parent (ptrace_scope).",
@@ -70,7 +71,8 @@ async def run(*args: str | int | Path, empty_ok: bool = False) -> dict[str, Any]
 async def _run_once(path: Path, *args: str | int | Path) -> dict[str, Any]:
     # Our own stdin is the connection to the client
     command = [str(path), "--json", *map(str, args)]
-    result = await anyio.run_process(command, check=False, stdin=subprocess.DEVNULL)
+    env = {**os.environ, "XDG_STATE_HOME": str(paths.state())}
+    result = await anyio.run_process(command, check=False, stdin=subprocess.DEVNULL, env=env)
     try:
         return json.loads(result.stdout)
     except ValueError:

@@ -29,6 +29,15 @@ def pointers() -> Path:
     return private_dir(_base("XDG_DATA_HOME", ".local/share") / "pointers")
 
 
+def state() -> Path:
+    """For fatigue, so that our undo files are separate from the ones of the user."""
+    return private_dir(_base("XDG_DATA_HOME", ".local/share") / "state")
+
+
+def undo() -> Path:
+    return private_dir(state() / "fatigue" / "undo")
+
+
 def valid_name(name: str) -> str:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", name):
         raise ValueError(f"{name!r} is not a valid name, use up to 64 letters, digits, - and _")

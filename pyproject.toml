@@ -1,7 +1,7 @@
 [project]
 name = "memoryfatigue-mcp"
 version = "0.1.0"
-description = "MCP server for MemoryFatigue: find and read values in the memory of running games on Linux"
+description = "MCP server for MemoryFatigue: find and change values in the memory of running games on Linux"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
